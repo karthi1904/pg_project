@@ -1,0 +1,21 @@
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: voltgo-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DB_PASSWORD:-voltgo_dev_2026}
+      MYSQL_DATABASE: voltgo_db
+    ports:
+      - "3306:3306"
+    volumes:
+      - voltgo_mysql_data:/var/lib/mysql
+      - ./database/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-u", "root", "-p${DB_PASSWORD:-voltgo_dev_2026}"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+volumes:
+  voltgo_mysql_data:

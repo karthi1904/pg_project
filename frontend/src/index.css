@@ -1,0 +1,157 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  }
+}
+
+/* Custom sleek scrollbar inside floating cards */
+.volt-scroll::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+.volt-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.volt-scroll::-webkit-scrollbar-thumb {
+  background: rgba(161, 161, 170, 0.45);
+  border-radius: 9999px;
+}
+.dark .volt-scroll::-webkit-scrollbar-thumb {
+  background: rgba(82, 82, 91, 0.7);
+}
+
+/* Leaflet map polish */
+.leaflet-container {
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  background: #e5e7eb;
+  z-index: 1;
+}
+.dark .leaflet-container {
+  background: #18181b;
+}
+.dark .volt-map-tiles {
+  filter: invert(100%) hue-rotate(180deg) brightness(92%) contrast(88%) saturate(0.75);
+}
+
+.leaflet-control-zoom {
+  border: none !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18) !important;
+  border-radius: 14px !important;
+  overflow: hidden;
+}
+.leaflet-control-zoom a {
+  background: rgba(255, 255, 255, 0.94) !important;
+  color: #18181b !important;
+  border-bottom: 1px solid #e4e4e7 !important;
+  width: 36px !important;
+  height: 36px !important;
+  line-height: 36px !important;
+  font-weight: 700 !important;
+}
+.dark .leaflet-control-zoom a {
+  background: rgba(24, 24, 27, 0.92) !important;
+  color: #fafafa !important;
+  border-bottom-color: #27272a !important;
+}
+.leaflet-control-attribution {
+  font-size: 9px !important;
+  background: rgba(255, 255, 255, 0.7) !important;
+  backdrop-filter: blur(4px);
+}
+.dark .leaflet-control-attribution {
+  background: rgba(9, 9, 11, 0.72) !important;
+  color: #a1a1aa !important;
+}
+.dark .leaflet-control-attribution a {
+  color: #facc15 !important;
+}
+
+/* Custom marker pins */
+.volt-user-pin {
+  position: relative;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.volt-user-pin-pulse {
+  position: absolute;
+  width: 28px;
+  height: 28px;
+  border-radius: 9999px;
+  background: rgba(250, 204, 21, 0.45);
+  animation: pulseRing 2s ease-out infinite;
+}
+.volt-user-pin-core {
+  position: relative;
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background: #111113;
+  border: 3px solid #facc15;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35);
+}
+
+.volt-elec-pin {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: transform 0.25s ease;
+}
+.volt-elec-pin-badge {
+  width: 38px;
+  height: 38px;
+  border-radius: 9999px;
+  background: #facc15;
+  color: #111113;
+  border: 2.5px solid #111113;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.32);
+}
+.volt-elec-pin-active .volt-elec-pin-badge {
+  width: 46px;
+  height: 46px;
+  background: #111113;
+  color: #facc15;
+  border: 3px solid #facc15;
+  box-shadow: 0 0 0 6px rgba(250, 204, 21, 0.28), 0 12px 24px rgba(0, 0, 0, 0.45);
+}
+.volt-elec-pin-tag {
+  margin-top: 2px;
+  padding: 1px 6px;
+  border-radius: 9999px;
+  background: #111113;
+  color: #facc15;
+  font-size: 9px;
+  font-weight: 800;
+  white-space: nowrap;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+}
+.volt-leaflet-tooltip {
+  background: #111113 !important;
+  color: #fafafa !important;
+  border: 1px solid #facc15 !important;
+  border-radius: 10px !important;
+  padding: 4px 8px !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35) !important;
+}
+.volt-leaflet-tooltip::before {
+  border-top-color: #facc15 !important;
+}
